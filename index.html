@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureShare - Self-Destructing File Sharing</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 SecureShare</h1>
+      <p>Share files with self-destruct controls</p>
+    </header>
+
+    <div id="upload-section" class="section">
+      <div class="upload-area" id="upload-area">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+        </svg>
+        <p>Drag & drop files here or click to browse</p>
+        <input type="file" id="file-input" multiple hidden>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="max-downloads">Max Downloads:</label>
+          <input type="number" id="max-downloads" min="1" max="100" value="1">
+        </div>
+        <div class="control-group">
+          <label for="expiry-time">Expires In:</label>
+          <select id="expiry-time">
+            <option value="3600">1 hour</option>
+            <option value="21600">6 hours</option>
+            <option value="86400" selected>24 hours</option>
+            <option value="604800">7 days</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="upload-btn" class="btn-primary" disabled>Upload & Generate Link</button>
+    </div>
+
+    <div id="result-section" class="section hidden">
+      <h2>✅ File Uploaded Successfully!</h2>
+      <div class="link-container">
+        <input type="text" id="share-link" readonly>
+        <button id="copy-btn" class="btn-secondary">Copy</button>
+      </div>
+      <div class="file-info">
+        <p><strong>Downloads remaining:</strong> <span id="downloads-left"></span></p>
+        <p><strong>Expires:</strong> <span id="expires-at"></span></p>
+      </div>
+      <button id="new-upload-btn" class="btn-primary">Upload Another File</button>
+    </div>
+
+    <div id="progress-section" class="section hidden">
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <p id="progress-text">Uploading...</p>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
