@@ -3,32 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SecureShare - Self-Destructing File Sharing</title>
+  <title>👻 Ghost Bin - Encrypted Self-Destructing File Sharing</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <div class="ghost-particles"></div>
+  
   <div class="container">
     <header>
-      <h1>🔒 SecureShare</h1>
-      <p>Share files with self-destruct controls</p>
+      <div class="logo">
+        <span class="ghost-icon">👻</span>
+        <h1>Ghost Bin</h1>
+      </div>
+      <p class="tagline">Encrypted files that vanish after download</p>
     </header>
 
     <div id="upload-section" class="section">
       <div class="upload-area" id="upload-area">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
-        </svg>
-        <p>Drag & drop files here or click to browse</p>
+        <div class="upload-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+        </div>
+        <p class="upload-text">Drag & drop files here or click to browse</p>
+        <p class="upload-subtext">Files will be encrypted before upload</p>
         <input type="file" id="file-input" multiple hidden>
       </div>
 
       <div class="controls">
+        <div class="control-group full-width">
+          <label for="password">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Password (Optional)
+          </label>
+          <input type="password" id="password" placeholder="Leave empty for no encryption">
+          <small class="hint">If set, receiver will need this password to decrypt and download</small>
+        </div>
+        
         <div class="control-group">
-          <label for="max-downloads">Max Downloads:</label>
+          <label for="max-downloads">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Max Downloads
+          </label>
           <input type="number" id="max-downloads" min="1" max="100" value="1">
         </div>
+        
         <div class="control-group">
-          <label for="expiry-time">Expires In:</label>
+          <label for="expiry-time">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Expires In
+          </label>
           <select id="expiry-time">
             <option value="3600">1 hour</option>
             <option value="21600">6 hours</option>
@@ -38,29 +70,68 @@
         </div>
       </div>
 
-      <button id="upload-btn" class="btn-primary" disabled>Upload & Generate Link</button>
+      <button id="upload-btn" class="btn-primary" disabled>
+        <span id="upload-btn-text">📤 Upload Files</span>
+      </button>
     </div>
 
     <div id="result-section" class="section hidden">
-      <h2>✅ File Uploaded Successfully!</h2>
+      <div class="success-animation">
+        <div class="checkmark">✓</div>
+      </div>
+      <h2>File Encrypted & Uploaded!</h2>
       <div class="link-container">
         <input type="text" id="share-link" readonly>
-        <button id="copy-btn" class="btn-secondary">Copy</button>
+        <button id="copy-btn" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy Link
+        </button>
       </div>
+      
+      <div class="password-reminder" id="password-reminder">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <p>Don't forget to share the password separately!</p>
+      </div>
+      
       <div class="file-info">
-        <p><strong>Downloads remaining:</strong> <span id="downloads-left"></span></p>
-        <p><strong>Expires:</strong> <span id="expires-at"></span></p>
+        <div class="info-item">
+          <span class="label">Downloads remaining:</span>
+          <span class="value" id="downloads-left"></span>
+        </div>
+        <div class="info-item">
+          <span class="label">Expires:</span>
+          <span class="value" id="expires-at"></span>
+        </div>
       </div>
-      <button id="new-upload-btn" class="btn-primary">Upload Another File</button>
+      
+      <button id="new-upload-btn" class="btn-primary">
+        <span>👻 Upload Another File</span>
+      </button>
     </div>
 
     <div id="progress-section" class="section hidden">
+      <div class="encryption-animation">
+        <div class="lock-icon">🔐</div>
+        <div class="encryption-waves"></div>
+      </div>
       <div class="progress-bar">
         <div id="progress-fill"></div>
       </div>
-      <p id="progress-text">Uploading...</p>
+      <p id="progress-text">Encrypting files...</p>
+      <p id="progress-subtext"></p>
     </div>
   </div>
+
+  <footer class="app-footer">
+    <p>🔒 End-to-end encrypted • 👻 Self-destructing • 🚀 No registration required</p>
+  </footer>
 
   <script type="module" src="/main.js"></script>
 </body>

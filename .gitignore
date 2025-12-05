@@ -1,5 +1,7 @@
 node_modules/
 dist/
 server/uploads/
-.env
+.DS_Store
 *.log
+.env
+.vscode/
